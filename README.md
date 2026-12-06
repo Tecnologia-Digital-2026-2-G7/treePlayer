@@ -13,7 +13,7 @@ with the wireless [`esp_remote`](../esp_remote) over ESP-NOW.
   - [Hardware](#hardware)
     - [Wiring](#wiring)
       - [DFPlayer (UART1, 9600 baud)](#dfplayer-uart1-9600-baud)
-      - [Audio tap (GPIO7 = ADC1\_CH6)](#audio-tap-gpio7--adc1_ch6)
+      - [Audio tap (GPIO1 = ADC1\_CH0)](#audio-tap-gpio1--adc1_ch0)
       - [WS2812B strip](#ws2812b-strip)
   - [SD card layout](#sd-card-layout)
   - [Building and uploading](#building-and-uploading)
@@ -42,14 +42,14 @@ with the wireless [`esp_remote`](../esp_remote) over ESP-NOW.
 #### DFPlayer (UART1, 9600 baud)
 
 ```txt
-GPIO43 (TX) -> 1k -> DFPlayer RX
-GPIO44 (RX) <- DFPlayer TX
+GPIO4 (TX) -> 1k -> DFPlayer RX
+GPIO2 (RX) <- 1k <- DFPlayer TX
 5V          -> DFPlayer VCC
 GND         -> DFPlayer GND
 Speaker     -> DFPlayer SPK1 + SPK2
 ```
 
-#### Audio tap (GPIO7 = ADC1_CH6)
+#### Audio tap (GPIO1 = ADC1_CH0)
 
 The DFPlayer can't report beats over serial, so the ESP32 listens to its
 analog line output. The signal is AC-coupled and biased to mid-supply so the
@@ -59,7 +59,7 @@ ADC sees both halves of the waveform:
 DFPlayer DAC_L -> 1-10uF cap -> node A
 node A -> 10k -> 3V3
 node A -> 10k -> GND        (bias to ~1.65 V)
-node A -> 1k  -> GPIO7
+node A -> 1k  -> GPIO1
 ```
 
 #### WS2812B strip
@@ -94,7 +94,7 @@ Use the Arduino IDE or `arduino-cli` with the **esp32 by Espressif** core
 
 - **Board:** ESP32S3 Dev Module (`esp32:esp32:esp32s3`)
 - **USB CDC On Boot: Enabled.** This is required: `Serial` must use the USB
-  port, because GPIO43/44 (the default UART0 pins) are wired to the DFPlayer.
+  port (the SuperMini has native USB and no USB-UART chip).
 - **Libraries:** `DFRobotDFPlayerMini`, `Adafruit NeoPixel` (tested with 1.15.6)
 
 ```sh
@@ -253,7 +253,7 @@ Everything is set in `config.h`:
 - **Bar flickers during quiet passages:** raise `NOISE_MARGIN`.
 - **Weak response at low volume:** at volume 15, music is only ~7 mV RMS above
   the noise. A small amplifier stage (one transistor or an op-amp) between
-  DAC_L and GPIO7 gives a much cleaner signal.
+  DAC_L and GPIO1 gives a much cleaner signal.
 
 ## Troubleshooting
 

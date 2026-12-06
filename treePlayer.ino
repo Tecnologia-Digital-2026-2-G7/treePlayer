@@ -4,17 +4,17 @@
 
   Wiring:
     DFPlayer link (UART):
-      ESP32 TX (GPIO43) -> 1k resistor -> DFPlayer RX
-      ESP32 RX (GPIO44) <- DFPlayer TX
+      ESP32 TX (GPIO4) -> 1k resistor -> DFPlayer RX
+      ESP32 RX (GPIO2) <- 1k resistor <- DFPlayer TX
       ESP32 5V          -> DFPlayer VCC
       ESP32 GND         -> DFPlayer GND
       Speaker (8 ohm)   -> DFPlayer SPK1 and SPK2
 
-    Audio tap (GPIO7 = ADC1_CH6):
+    Audio tap (GPIO1 = ADC1_CH0):
       DFPlayer DAC_L -> 1-10uF cap -> node A
       node A -> 10k -> 3V3
       node A -> 10k -> GND            (bias the signal to ~1.65 V)
-      node A -> 1k   -> GPIO7
+      node A -> 1k   -> GPIO1
 
     WS2812B strip:
       GPIO8 -> 330 ohm -> DIN

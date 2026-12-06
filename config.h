@@ -1,8 +1,10 @@
 #pragma once
 
 // ---------- DFPlayer wiring ----------
-#define DF_TX_PIN   43   // ESP32 TX -> DFPlayer RX (through 1k resistor)
-#define DF_RX_PIN   44   // ESP32 RX <- DFPlayer TX
+// Pins match the single-sided receiver PCB (receptor_v2): with 43/44/7 the UART
+// and audio traces cross, which can't be routed on one copper layer.
+#define DF_TX_PIN   4    // ESP32 TX -> DFPlayer RX (through 1k resistor)
+#define DF_RX_PIN   2    // ESP32 RX <- DFPlayer TX (through 1k resistor)
 #define DF_BAUD     9600
 
 // ---------- Playback defaults ----------
@@ -26,7 +28,7 @@
 // ---------- Audio-reactive LEDs ----------
 // The DFPlayer can't report beats over serial, so its DAC_L output is sampled
 // with the ADC (biased to ~1.65 V, see treePlayer.ino for the circuit).
-#define AUDIO_PIN       7       // ADC1_CH6
+#define AUDIO_PIN       1       // ADC1_CH0 (ADC1 keeps working with ESP-NOW/WiFi on)
 #define LED_PIN         8       // WS2812B DIN (through 330 ohm)
 #define NUM_LEDS        6
 #define LED_BRIGHTNESS  80      // 0..255 (keep low when powering from USB)
